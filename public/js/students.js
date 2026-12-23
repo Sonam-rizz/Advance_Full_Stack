@@ -43,18 +43,18 @@ function renderPagination(pagination) {
     paginationContainer.innerHTML = '';
 
     const previous = document.createElement('button');
-    previous.className = 'btn pagination-button';
+    previous.className = 'pagination-button cursor-pointer rounded bg-gray-200 px-3 py-2 text-gray-800 hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50';
     previous.type = 'button';
     previous.textContent = 'Previous';
     previous.disabled = pagination.current_page <= 1;
     previous.addEventListener('click', () => loadStudents(pagination.current_page - 1));
 
     const current = document.createElement('span');
-    current.className = 'pagination-current';
+    current.className = 'pagination-current px-2 py-2 text-sm text-gray-600';
     current.textContent = ` Page ${pagination.current_page} of ${pagination.last_page} `;
 
     const next = document.createElement('button');
-    next.className = 'btn pagination-button';
+    next.className = 'pagination-button cursor-pointer rounded bg-gray-200 px-3 py-2 text-gray-800 hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50';
     next.type = 'button';
     next.textContent = 'Next';
     next.disabled = pagination.current_page >= pagination.last_page;
